@@ -1,6 +1,6 @@
 # South of the Sump Fest
 
-Website: https://mjdoiron.github.io/SouthOfTheSumpFest/
+Website: https://southofthesumpfest.github.io/
 
 ## Editing the site
 

@@ -4,8 +4,8 @@ description: "Placeholder tagline: edit this in _config.yml"
 # The theme people see first. Use an id from the list below.
 zine_style: xerox
 
-# Small theme menu at the top of the page, for collecting feedback.
-# Set to false to hide it and lock everyone to zine_style.
+# Small theme and font menus at the top of the page, for collecting feedback.
+# Set to false to hide them and lock everyone to zine_style and heading_font.
 theme_picker: true
 
 # Each id needs a matching .style-<id> file in _sass/
@@ -19,10 +19,44 @@ themes:
   - id: mashup
     label: Mashup
 
-# Black label strips on the hero art. Keep them short. Two fit best.
-hero_labels:
-  - Atlanta
-  - Wargaming
+# The font for the title and section headings. Use an id from the list below,
+# or "theme" for each theme's own lettering.
+heading_font: theme
+
+# "file" is in assets/fonts/. "size" evens out fonts that run large or small.
+heading_fonts:
+  - id: blackmoor
+    label: Blackmoor
+    file: blackmoor.woff2
+    size: 100%
+  - id: mason
+    label: Mason
+    file: mason-bold.woff2
+    size: 80%
+  - id: caslon-antique
+    label: Caslon Antique
+    file: caslon-antique-bold.woff2
+    size: 100%
+  - id: furst
+    label: Furst
+    file: furst-bold.woff2
+    size: 84%
+  - id: satans-minions
+    label: Satan's Minions
+    file: satans-minions.woff2
+    size: 80%
+  - id: western
+    label: Western
+    file: western.woff2
+    size: 100%
+  - id: bank-gothic
+    label: Bank Gothic
+    file: bank-gothic.woff2
+    size: 72%
+
+# Black label strips on the hero art, such as [Atlanta, Wargaming].
+# Keep them short. Two fit best. [] means none.
+hero_labels: []
 
 # Menu under the title. Each "to" is a "## Heading" in index.md,
 # lowercase, with spaces as hyphens and punctuation dropped.

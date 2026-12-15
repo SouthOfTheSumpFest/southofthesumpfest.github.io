@@ -19,6 +19,7 @@
 
     main { padding-top: 0; }
     .hero { width: 100%; height: 3.4in; min-height: 0; margin: 0; aspect-ratio: auto; filter: grayscale(1) contrast(1.3); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero-logo { top: .5rem; height: calc(100% - 1rem); }
     .strip { --strip: 1.6rem; }
     .intro { max-width: none; margin: 0; padding: 1rem 0 0; border: 0; box-shadow: none; }
 

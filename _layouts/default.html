@@ -17,26 +17,39 @@
   sit side by side, and the rest alternate wide and narrow below.
 {%- endcomment -%}
 {%- assign parts = content | split: '<h2' -%}
-<body class="style-{{ site.zine_style | default: 'xerox' }}">
+{%- assign heading_font = site.heading_font | default: 'theme' -%}
+<body class="style-{{ site.zine_style | default: 'xerox' }}" data-font="{{ heading_font }}">
   {%- if site.theme_picker %}
   <script>
-    // Runs before anything is drawn, so the page never flashes the wrong theme.
-    // Order: ?theme= in the link, then the visitor's last choice, then the default.
-    var themePicker = {
-      ids: {{ site.themes | map: 'id' | jsonify }},
-      current: {{ site.zine_style | default: 'xerox' | jsonify }},
-      apply: function (id) {
-        if (this.ids.indexOf(id) < 0) return false;
-        document.body.classList.remove('style-' + this.current);
-        document.body.classList.add('style-' + id);
-        this.current = id;
-        return true;
+    // Runs before anything is drawn, so the page never flashes the wrong look.
+    // Order: ?theme= or ?font= in the link, then the visitor's last choice, then the default.
+    var pickers = {
+      theme: {
+        ids: {{ site.themes | map: 'id' | jsonify }},
+        current: {{ site.zine_style | default: 'xerox' | jsonify }},
+        show: function (id) {
+          document.body.classList.remove('style-' + this.current);
+          document.body.classList.add('style-' + id);
+        }
       },
-      save: function () { try { localStorage.setItem('theme', this.current); } catch (e) {} },
-      load: function () { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+      font: {
+        ids: ['theme'].concat({{ site.heading_fonts | map: 'id' | jsonify }}),
+        current: {{ heading_font | jsonify }},
+        show: function (id) { document.body.setAttribute('data-font', id); }
+      }
     };
-    if (themePicker.apply(new URLSearchParams(location.search).get('theme'))) themePicker.save();
-    else themePicker.apply(themePicker.load());
+    function pick(name, id) {
+      var picker = pickers[name];
+      if (picker.ids.indexOf(id) < 0) return false;
+      picker.show(id);
+      picker.current = id;
+      return true;
+    }
+    function savePick(name) { try { localStorage.setItem(name, pickers[name].current); } catch (e) {} }
+    Object.keys(pickers).forEach(function (name) {
+      if (pick(name, new URLSearchParams(location.search).get(name))) return savePick(name);
+      try { pick(name, localStorage.getItem(name)); } catch (e) {}
+    });
   </script>
   {%- endif %}
   {%- comment -%} Rough ink edges and missing toner, used by the flyer theme {%- endcomment %}
@@ -67,21 +80,28 @@
       <option value="{{ theme.id }}">{{ theme.label | escape }}</option>
       {%- endfor %}
     </select>
+    <label for="font">Font</label>
+    <select id="font" autocomplete="off">
+      <option value="theme">Theme default</option>
+      {%- for font in site.heading_fonts %}
+      <option value="{{ font.id }}">{{ font.label | escape }}</option>
+      {%- endfor %}
+    </select>
   </div>
   <script>
-    (function () {
-      var select = document.getElementById('theme');
-      select.value = themePicker.current;
+    Object.keys(pickers).forEach(function (name) {
+      var select = document.getElementById(name);
+      select.value = pickers[name].current;
       select.parentNode.hidden = false;
       select.addEventListener('change', function () {
-        themePicker.apply(select.value);
-        themePicker.save();
+        pick(name, select.value);
+        savePick(name);
         // Keep the choice in the address bar, so copying the link shares it.
         var url = new URL(location.href);
-        url.searchParams.set('theme', select.value);
+        url.searchParams.set(name, select.value);
         history.replaceState(null, '', url);
       });
-    })();
+    });
   </script>
   {%- endif %}
 
@@ -104,6 +124,7 @@
       <div class="lead">
         <div class="hero">
           {% include hero-art.svg %}
+          <img class="hero-logo" src="{{ '/assets/images/sots-logo.webp' | relative_url }}" width="981" height="1440" alt="South of the Sump: a grinning skull in cracked goggles, set in a carved tombstone">
           {%- for label in site.hero_labels %}
           <span class="strip">{{ label | escape }}</span>
           {%- endfor %}

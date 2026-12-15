@@ -122,11 +122,11 @@ $sheet: polygon(0 6px, 9% 0, 17% 5px, 28% 1px, 39% 7px, 52% 2px, 64% 6px, 77% 0,
     background: linear-gradient(var(--red), var(--red)) 50% 50% / 2px 100% no-repeat, linear-gradient(var(--red), var(--red)) 50% 50% / 100% 2px no-repeat, radial-gradient(circle, transparent 5px, var(--red) 5.5px, var(--red) 7px, transparent 7.5px);
   }
 
-  // The picture goes black on white, with ink exploding out from behind it
+  // The background goes black on white, with ink exploding out from behind it
   // and the red plate printed slightly out of line
   .hero { margin-top: 1rem; background: #fff url("../textures/burst.svg") center / cover; border-top: 6px solid #000; border-bottom: 10px solid #000; }
   .hero svg { filter: url(#worn); }
-  .art-spikes, .art-die { filter: drop-shadow(13px 10px 0 var(--red)); }
+  .hero-logo { filter: drop-shadow(13px 10px 0 var(--red)); }
   .hero svg [fill="#f43c3e"] { fill: var(--red); }
   .hero svg .art-paper { fill: none; }
   .hero svg [fill="#161616"] { fill: #000; }

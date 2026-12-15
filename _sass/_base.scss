@@ -1,4 +1,4 @@
-// Shared by both styles: fonts, colours, structure, phone layout, print.
+// Shared by every theme: fonts, default colours and the page layout.
 // GitHub Pages uses an old Sass, so clamp()/min() live in custom properties,
 // which Sass passes through untouched.
 
@@ -25,8 +25,8 @@
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --body: var(--sans);
   --gutter: clamp(1rem, 3vw, 2rem);
-  --mast: clamp(3.6rem, 9.6vw, 7.75rem);
-  --strip: clamp(1.4rem, 3.2vw, 2.4rem);
+  --mast: clamp(3.9rem, 13vw, 10rem);
+  --strip: clamp(2rem, 6vw, 5rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -39,6 +39,7 @@ body {
   background: var(--paper);
   font: 400 1.0625rem/1.6 var(--body);
   overflow-wrap: break-word;
+  overflow-x: hidden;
 }
 
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .2em; }
@@ -50,9 +51,9 @@ a:hover { color: var(--ink); background: var(--red); text-decoration: none; }
 
 .masthead, main, .footer { max-width: 1290px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
-.masthead { text-align: center; padding-top: 2rem; }
-.masthead h1 { margin: 0; font: 400 var(--mast)/.95 var(--blackletter); color: var(--ink); text-wrap: balance; }
-.masthead h1 a { text-decoration: none; }
+.masthead { text-align: center; padding-top: 1rem; }
+.masthead h1 { margin: 0; font: 400 var(--mast)/.95 var(--blackletter); color: var(--ink); }
+.masthead h1 a { display: flex; flex-wrap: wrap; justify-content: center; gap: .04em .08em; max-width: 6em; margin: 0 auto; text-decoration: none; }
 .masthead h1 a:hover { color: inherit; background: none; }
 .masthead nav ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
 .masthead nav a { display: block; padding: .7rem 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; font-size: .8125rem; }
@@ -76,21 +77,41 @@ a:hover { color: var(--ink); background: var(--red); text-decoration: none; }
 .block h2 { scroll-margin-top: 1.5rem; color: var(--ink); }
 .block h3 { margin: 1.5rem 0 .25rem; color: var(--ink); font-size: 1.125rem; line-height: 1.35; }
 .block p { margin: 0 0 1rem; }
-.block img { max-width: 100%; height: auto; filter: grayscale(1) contrast(1.5); }
+.intro img, .block img { max-width: 100%; height: auto; filter: grayscale(1) contrast(1.5); }
 
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
-th, td { padding: .7rem .75rem .7rem 0; vertical-align: top; }
+th, td { padding: .7rem .5rem .7rem 0; vertical-align: top; overflow-wrap: anywhere; }
+th:first-child, td:first-child { white-space: nowrap; }
 
-// Phone first: one column. Wider screens get the magazine grid.
-.cover, .spread { display: grid; gap: 2rem; }
+// The shared layout. Themes only change how it looks, not where things go.
+.hero { width: 100vw; height: 72vh; min-height: 340px; max-height: 720px; margin-left: calc(50% - 50vw); } // full window width
+.intro { position: relative; max-width: 46rem; margin: -3.5rem auto 0; padding: 1.75rem 1.75rem 1rem; font-size: 1.1875rem; } // overlaps the hero
+.block { position: relative; padding: 0 1.5rem 1rem; }
+
+.cover, .spread { display: grid; gap: 2.5rem; }
+.cover { padding-bottom: 1rem; }
+.spread { margin-top: 2rem; row-gap: 3rem; }
+
+.footer { max-width: none; margin-top: 4rem; padding-top: 2.25rem; padding-bottom: 2.5rem; text-align: center; }
+.footer p { margin: 0; }
+.footer .footer-title { font: 400 3rem/1.1 var(--blackletter); }
+
+// Phones get one column. Wider screens get the picture on its own row,
+// two blocks side by side, then wide and narrow blocks that overlap.
 @media (min-width: 900px) {
-  .cover { grid-template-columns: 1fr 2.2fr 1fr; }
-  .cover .lead { grid-column: 2; grid-row: 1; }
-  .cover .block:nth-of-type(1) { grid-column: 1; grid-row: 1; }
-  .cover .block:nth-of-type(2) { grid-column: 3; grid-row: 1; }
-  .spread { grid-template-columns: 2.2fr 1fr; }
+  .cover { grid-template-columns: 1fr 1fr; align-items: start; }
+  .cover .lead { grid-column: 1 / -1; }
+  .cover .block:nth-of-type(2) { margin-top: 1rem; }
+  .spread { grid-template-columns: 2.2fr 1fr; align-items: start; }
+  .spread .block:nth-of-type(even) { margin: 2.5rem 0 0 -3rem; z-index: 1; }
 }
+
+// Theme picker: a small menu in the top right corner
+.theme-picker { display: flex; justify-content: flex-end; align-items: center; gap: .4rem; padding: .4rem var(--gutter) 0; font: 400 .75rem/1 var(--sans); }
+.theme-picker[hidden] { display: none; }
+.theme-picker label { padding: .25rem .4rem; color: var(--ink); background: #fff; }
+.theme-picker select { min-height: 1.625rem; padding: 0 .3rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

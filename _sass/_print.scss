@@ -1,4 +1,4 @@
-// Printed page: a compact black and white flyer, same for both styles.
+// Printed page: a compact black and white flyer, same for every theme.
 
 @media print {
   body.style-clean, body.style-xerox {
@@ -7,7 +7,7 @@
     color: #000;
     background: #fff;
 
-    &::before, .masthead nav, .skip, .footer, .block::after { display: none; }
+    &::before, .masthead nav, .skip, .theme-picker, .footer, .block::after { display: none; }
 
     .masthead { padding-top: 0; }
     .masthead h1 a { display: inline; }

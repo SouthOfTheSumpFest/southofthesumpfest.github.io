@@ -13,13 +13,24 @@ Each `## Heading` in `index.md` becomes its own block on the page. The text abov
 ## Settings in `_config.yml`
 
 - `title` and `description`: the site title and tagline.
-- `zine_style`: `clean` for the white magazine look, `xerox` for the photocopied look.
+- `zine_style`: the theme people see first, `xerox` or `clean`.
+- `theme_picker`: `true` shows the small theme menu at the top of the page. Set it to `false` when you've settled on a theme.
+- `themes`: the themes in that menu.
 - `hero_labels`: the black labels on the main picture.
 - `nav`: the menu. If you rename a heading in `index.md`, update its `to` here as well. "Games and Schedule" becomes `games-and-schedule`.
+
+## Comparing themes
+
+Link straight to a theme by adding its id to the address:
+
+- https://southofthesumpfest.github.io/?theme=xerox
+- https://southofthesumpfest.github.io/?theme=clean
+
+To add a theme, copy `_sass/_clean.scss` to a new file such as `_sass/_neon.scss`, change `.style-clean` inside it to `.style-neon`, add `@import "neon";` above the `print` line in `assets/css/style.scss`, and add it to `themes` in `_config.yml`. The layout is shared, so a theme only sets colours, fonts and decoration.
 
 ## Where the theme lives
 
 - `_layouts/default.html`: page structure
-- `_sass/`: `_base.scss` is shared, `_clean.scss` and `_xerox.scss` are the two looks, `_print.scss` is the printed flyer
+- `_sass/`: `_base.scss` is the shared layout, `_clean.scss` and `_xerox.scss` are the two themes, `_print.scss` is the printed flyer
 - `_includes/hero-art.svg`: the main picture
 - `assets/fonts/`: Manufacturing Consent (SIL Open Font License) and Special Elite (Apache License), with their licences

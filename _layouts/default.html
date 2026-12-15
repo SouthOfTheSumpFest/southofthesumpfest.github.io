@@ -13,12 +13,59 @@
 </head>
 {%- comment -%}
   index.md stays plain Markdown. Here it is cut at each "## Heading":
-  the text before the first one goes under the hero, the first two sections
-  go beside it, and the rest alternate wide and narrow below.
+  the text before the first one overlaps the hero, the first two sections
+  sit side by side, and the rest alternate wide and narrow below.
 {%- endcomment -%}
 {%- assign parts = content | split: '<h2' -%}
-<body class="style-{{ site.zine_style | default: 'clean' }}">
+<body class="style-{{ site.zine_style | default: 'xerox' }}">
+  {%- if site.theme_picker %}
+  <script>
+    // Runs before anything is drawn, so the page never flashes the wrong theme.
+    // Order: ?theme= in the link, then the visitor's last choice, then the default.
+    var themePicker = {
+      ids: {{ site.themes | map: 'id' | jsonify }},
+      current: {{ site.zine_style | default: 'xerox' | jsonify }},
+      apply: function (id) {
+        if (this.ids.indexOf(id) < 0) return false;
+        document.body.classList.remove('style-' + this.current);
+        document.body.classList.add('style-' + id);
+        this.current = id;
+        return true;
+      },
+      save: function () { try { localStorage.setItem('theme', this.current); } catch (e) {} },
+      load: function () { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    };
+    if (themePicker.apply(new URLSearchParams(location.search).get('theme'))) themePicker.save();
+    else themePicker.apply(themePicker.load());
+  </script>
+  {%- endif %}
   <a class="skip" href="#main">Skip to content</a>
+
+  {%- if site.theme_picker %}
+  <div class="theme-picker" hidden>
+    <label for="theme">Theme</label>
+    <select id="theme" autocomplete="off">
+      {%- for theme in site.themes %}
+      <option value="{{ theme.id }}">{{ theme.label | escape }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  <script>
+    (function () {
+      var select = document.getElementById('theme');
+      select.value = themePicker.current;
+      select.parentNode.hidden = false;
+      select.addEventListener('change', function () {
+        themePicker.apply(select.value);
+        themePicker.save();
+        // Keep the choice in the address bar, so copying the link shares it.
+        var url = new URL(location.href);
+        url.searchParams.set('theme', select.value);
+        history.replaceState(null, '', url);
+      });
+    })();
+  </script>
+  {%- endif %}
 
   <header class="masthead">
     <h1><a href="{{ '/' | relative_url }}">{% assign words = site.title | split: ' ' %}{% for word in words %}<span>{{ word | escape }}</span> {% endfor %}</a></h1>
@@ -27,7 +74,7 @@
     <nav aria-label="Sections">
       <ul>
         {%- for item in site.nav %}
-        <li><a href="{{ '/' | relative_url }}#{{ item.to }}">{{ item.label | escape }}</a></li>
+        <li><a href="{% if page.url != '/' %}{{ '/' | relative_url }}{% endif %}#{{ item.to }}">{{ item.label | escape }}</a></li>
         {%- endfor %}
       </ul>
     </nav>

@@ -3,4 +3,6 @@
 @import "base";
 @import "clean";
 @import "xerox";
+@import "flyer";
+@import "mashup"; // after xerox and flyer, which it borrows from
 @import "print";

@@ -1,0 +1,142 @@
+// Theme "flyer": an old punk gig flyer, cut up and photocopied to death.
+// Only black, white and one red. Photos are turned into printed dots.
+
+$rip-a: polygon(0 12%, 4% 3%, 11% 9%, 19% 2%, 27% 8%, 36% 0, 44% 7%, 55% 2%, 63% 10%, 72% 1%, 81% 8%, 90% 2%, 100% 10%, 98% 35%, 100% 61%, 97% 90%, 88% 97%, 79% 91%, 68% 100%, 57% 93%, 47% 99%, 35% 91%, 24% 98%, 13% 92%, 3% 100%, 1% 70%, 3% 42%);
+$rip-b: polygon(2% 4%, 12% 9%, 22% 0, 34% 6%, 43% 1%, 56% 9%, 67% 2%, 78% 7%, 89% 0, 99% 6%, 100% 40%, 97% 66%, 100% 94%, 91% 99%, 80% 92%, 70% 98%, 59% 90%, 48% 100%, 38% 94%, 26% 99%, 15% 91%, 6% 98%, 0 89%, 3% 58%, 0 30%);
+// Long boxes need shallow tears, in pixels, so they never eat into the text
+$sheet: polygon(0 6px, 9% 0, 17% 5px, 28% 1px, 39% 7px, 52% 2px, 64% 6px, 77% 0, 88% 6px, 100% 2px, calc(100% - 5px) 22%, 100% 41%, calc(100% - 6px) 63%, 100% 82%, calc(100% - 3px) calc(100% - 4px), 86% 100%, 73% calc(100% - 6px), 61% calc(100% - 1px), 47% calc(100% - 7px), 33% 100%, 20% calc(100% - 5px), 8% 100%, 2px calc(100% - 4px), 6px 74%, 0 52%, 5px 30%);
+
+// A torn scrap: ragged shape behind the text, white paper showing at the rip
+@mixin scrap($shape, $colour) {
+  position: relative;
+  z-index: 0;
+  background: none;
+  clip-path: none;
+  filter: drop-shadow(3px 4px 0 #fff) drop-shadow(-3px -3px 0 #fff) drop-shadow(1px 2px 0 #000) url(#worn);
+  &::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; background: $colour; clip-path: $shape; }
+}
+
+// Title lettering breaking up into dots. Also used by "mashup".
+@mixin flyer-title-dots {
+  // Black dots over the lower half: lost on the black strip, so they only bite into the letters
+  .masthead h1 span::after { content: ""; position: absolute; left: .15em; right: .15em; top: 52%; bottom: .12em; background: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 6px 6px; }
+}
+
+// The menu under the title. Also used by "mashup".
+@mixin flyer-menu {
+  .masthead nav { position: relative; z-index: 1; background: #000; border: 3px solid #fff; outline: 2px solid #000; }
+  .masthead nav a { padding: .6rem .9rem .45rem; color: #fff; font-size: 1rem; }
+  .masthead nav a:hover { background: var(--red); }
+}
+
+// Torn cards with their headings, tables and photos. Also used by "mashup".
+@mixin flyer-cards {
+  .intro { @include scrap($sheet, #fff); filter: drop-shadow(2px 2px 0 #000) drop-shadow(-2px -2px 0 #000) drop-shadow(7px 8px 0 var(--red)); }
+
+  .block { @include scrap($sheet, #fff); filter: drop-shadow(2px 2px 0 #000) drop-shadow(-2px -2px 0 #000); padding-bottom: 1.5rem; }
+  .block h2 {
+    @include scrap($rip-a, #000);
+    display: table;
+    z-index: 1;
+    margin: -1.2rem 0 1rem -1.9rem;
+    filter: drop-shadow(2px 3px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(1px 1px 0 #000) url(#worn-small);
+    padding: .2em .6em .24em;
+    font: 400 2.7rem/1.1 var(--blackletter);
+    color: #fff;
+    transform: rotate(-3deg);
+  }
+  .block:nth-of-type(even) h2 { font: 400 2.4rem/1.15 var(--heavy); letter-spacing: .03em; text-transform: uppercase; transform: rotate(2deg); &::before { clip-path: $rip-b; } }
+
+  // Every even block in the lower spread is a negative
+  .spread .block:nth-of-type(even) {
+    color: #fff;
+    filter: drop-shadow(3px 3px 0 #fff) drop-shadow(-3px -3px 0 #fff) drop-shadow(1px 2px 0 #000);
+    &::before { background: #000; }
+    h2::before { background: var(--red); }
+    h3 { color: #fff; }
+    :focus-visible { outline-color: #fff; box-shadow: none; }
+  }
+
+  tr { border-bottom: 2px solid #000; }
+  thead tr { border-bottom: 6px double #000; }
+  table { font-size: .9375rem; }
+
+  // Photos become coarse black dots with a red plate out of line behind.
+  // The dots are laid over at half strength, then contrast does the rest.
+  .intro p:has(> img), .block p:has(> img) {
+    position: relative;
+    width: fit-content;
+    background: #fff;
+    isolation: isolate;
+    filter: grayscale(1) contrast(22) drop-shadow(6px 5px 0 var(--red));
+    img { display: block; filter: grayscale(1) contrast(1.25) brightness(1.1); }
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      opacity: .5;
+      background: radial-gradient(circle closest-side, #fff, #000 140%) 0 0 / 5px 5px;
+      transform: none;
+    }
+  }
+}
+
+.style-flyer {
+  --red: #e1060f;
+  --ink: #000;
+  --text: #000;
+  --muted: #000;
+  --rule: #000;
+  --body: "Special Elite", "Courier New", monospace;
+  position: relative;
+  background: #fff url("../textures/crumple.svg");
+
+  a:hover { color: #fff; }
+
+  // Blank paper along the top, then flames
+  &::before { content: ""; display: block; height: 128px; background: #fff url("../textures/flames.svg") 50% 100% / auto 120px repeat-x; }
+  .theme-picker { position: absolute; top: 0; right: 0; z-index: 3; }
+
+  .masthead { padding-top: 0; }
+  .masthead h1 a { gap: 0 .03em; }
+  .masthead h1 a:hover { color: #fff; }
+  .masthead h1 span { @include scrap($rip-a, #000); padding: .04em .24em .14em; color: #fff; }
+  @include flyer-title-dots;
+  .masthead h1 span:nth-child(5n+1) { transform: rotate(-3deg); }
+  .masthead h1 span:nth-child(5n+2) { align-self: center; padding: .2em .4em .1em; font: 400 .5em/1 var(--body); color: #000; transform: rotate(6deg); &::after { display: none; } &::before { background: #fff; clip-path: $rip-b; } }
+  .masthead h1 span:nth-child(5n+3) { align-self: center; font-size: .7em; transform: rotate(-4deg); &::before { clip-path: $rip-b; } }
+  .masthead h1 span:nth-child(5n+4) { transform: rotate(2deg) translateY(-.06em); &::after { display: none; } &::before { background: var(--red); } }
+  .masthead h1 span:nth-child(5n+5) { transform: rotate(-2deg); &::before { clip-path: $rip-b; } }
+
+  .tagline { display: inline-block; margin: .9rem 0 1.1rem; padding: .45rem 1rem .3rem; background: #fff; border: 2px solid #000; transform: rotate(1.2deg); }
+  @include flyer-menu;
+  @include flyer-cards;
+
+  // Registration mark in the corner of each block, as left on print proofs
+  .block::after {
+    content: "";
+    position: absolute;
+    top: 1rem; right: 1.1rem;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(var(--red), var(--red)) 50% 50% / 2px 100% no-repeat, linear-gradient(var(--red), var(--red)) 50% 50% / 100% 2px no-repeat, radial-gradient(circle, transparent 5px, var(--red) 5.5px, var(--red) 7px, transparent 7.5px);
+  }
+
+  // The picture goes black on white, with ink exploding out from behind it
+  // and the red plate printed slightly out of line
+  .hero { margin-top: 1rem; background: #fff url("../textures/burst.svg") center / cover; border-top: 6px solid #000; border-bottom: 10px solid #000; }
+  .hero svg { filter: url(#worn); }
+  .art-spikes, .art-die { filter: drop-shadow(13px 10px 0 var(--red)); }
+  .hero svg [fill="#f43c3e"] { fill: var(--red); }
+  .hero svg .art-paper { fill: none; }
+  .hero svg [fill="#161616"] { fill: #000; }
+  .hero svg [stroke="#161616"] { stroke: #000; }
+
+  .strip { @include scrap($rip-a, #000); position: absolute; padding: .2em .65em .28em; }
+  .strip { filter: drop-shadow(2px 3px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(1px 1px 0 #000) url(#worn-small); }
+  @media (max-width: 899px) { .masthead h1 span { filter: drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(1px 1px 0 #000) url(#worn-small); } }
+  .strip:nth-of-type(even)::before { background: var(--red); clip-path: $rip-b; }
+
+  .footer { position: relative; margin-top: 11rem; padding-top: 1rem; color: #fff; background: #000; }
+  .footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 99%; height: 124px; background: #fff url("../textures/flames.svg") 50% 100% / auto 120px repeat-x; }
+}

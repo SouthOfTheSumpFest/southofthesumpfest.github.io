@@ -14,6 +14,10 @@ themes:
     label: Xerox
   - id: clean
     label: Clean
+  - id: flyer
+    label: Flyer
+  - id: mashup
+    label: Mashup
 
 # Black label strips on the hero art. Keep them short. Two fit best.
 hero_labels:

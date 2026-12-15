@@ -1,18 +1,21 @@
 // Printed page: a compact black and white flyer, same for every theme.
 
 @media print {
-  body.style-clean, body.style-xerox {
+  body[class*="style-"] {
     --mast: 3.6rem;
     font-size: 11pt;
     color: #000;
     background: #fff;
 
-    &::before, .masthead nav, .skip, .theme-picker, .footer, .block::after { display: none; }
+    &::before, .masthead nav, .skip, .theme-picker, .footer, .block::after, .block::before, .masthead h1 span::before, .masthead h1 span::after, .strip::before, .intro::before { display: none; }
 
     .masthead { padding-top: 0; }
     .masthead h1 a { display: inline; }
     .masthead h1 span:nth-child(n) { padding: 0; font-size: 1em; color: #000; background: none; clip-path: none; transform: none; }
     .tagline { margin: .5rem 0 1rem; color: #000; }
+
+    .masthead h1 a, .masthead h1 span:nth-child(n), .strip:nth-of-type(n), .intro, .cover .block:nth-of-type(n), .spread .block:nth-of-type(n), .block:nth-of-type(n) h2 { filter: none; }
+    .strip { background: #000; }
 
     main { padding-top: 0; }
     .hero { width: 100%; height: 3.4in; min-height: 0; margin: 0; aspect-ratio: auto; filter: grayscale(1) contrast(1.3); -webkit-print-color-adjust: exact; print-color-adjust: exact; }

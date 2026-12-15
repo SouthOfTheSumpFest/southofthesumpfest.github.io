@@ -1,0 +1,18 @@
+// Theme "mashup": the Xerox page with Flyer's menu, cards and headings.
+// Both halves come from those files, so changes there show up here too.
+
+.style-mashup {
+  @include xerox-page;
+  @include flyer-menu;
+  @include flyer-cards;
+
+  // Flyer's worn toner on the title, laid over all the words at once
+  @include flyer-title-dots;
+  .masthead h1 span:nth-child(5n+4)::after { display: none; } // black letters on red
+  .masthead h1 a { filter: url(#worn); }
+
+  .masthead nav { margin-bottom: 1rem; } // gap between the menu and the picture
+
+  // Xerox's red is lighter than Flyer's, so small text on it has to be black
+  .masthead nav a:hover { color: #000; }
+}

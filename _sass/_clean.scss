@@ -8,10 +8,11 @@
 
   .intro { background: #fff; border-top: 6px solid var(--red); text-align: center; text-wrap: balance; }
 
-  .block { padding-top: 1.25rem; background: #fff; border: 1px solid var(--rule); }
+  // No boxes: thin lines divide the areas
+  .block { padding: 0; }
+  .spread { padding-top: 2.5rem; border-top: 1px solid var(--rule); }
   .block h2 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; }
   .block h2::before { content: ""; display: block; width: 2.5rem; height: 6px; margin-bottom: .75rem; background: var(--red); }
-  .spread .block:nth-of-type(even) { background: #f4f4f4; }
 
   tr { border-bottom: 1px solid var(--rule); }
   th { color: var(--muted); font-weight: 500; }
@@ -24,4 +25,12 @@
 
 @media (max-width: 599px) {
   .style-clean table { font-size: .875rem; }
+}
+
+@media (min-width: 900px) {
+  .style-clean {
+    .cover, .spread { column-gap: 2rem; align-items: stretch; }
+    .cover .block:nth-of-type(2),
+    .spread .block:nth-of-type(even) { margin: 0; padding-left: 2rem; border-left: 1px solid var(--rule); }
+  }
 }

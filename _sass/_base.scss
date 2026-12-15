@@ -23,6 +23,7 @@
   --paper: #ffffff;
   --blackletter: "Manufacturing Consent", "Old English Text MT", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --heavy: Impact, "HelveticaNeue-CondensedBlack", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --body: var(--sans);
   --gutter: clamp(1rem, 3vw, 2rem);
   --mast: clamp(3.9rem, 13vw, 10rem);
@@ -102,7 +103,6 @@ th:first-child, td:first-child { white-space: nowrap; }
 @media (min-width: 900px) {
   .cover { grid-template-columns: 1fr 1fr; align-items: start; }
   .cover .lead { grid-column: 1 / -1; }
-  .cover .block:nth-of-type(2) { margin-top: 1rem; }
   .spread { grid-template-columns: 2.2fr 1fr; align-items: start; }
   .spread .block:nth-of-type(even) { margin: 2.5rem 0 0 -3rem; z-index: 1; }
 }

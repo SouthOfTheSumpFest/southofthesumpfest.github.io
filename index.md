@@ -3,9 +3,9 @@ layout: default
 title: South of the Sump Fest
 ---
 
-Welcome to South of the Sump Fest! Details are on the way.
+South of the Sump Fest is a wargaming event in Atlanta. Details are on the way.
 
-**[PLACEHOLDER: a sentence or two about the festival]**
+**[PLACEHOLDER: a sentence or two about the event]**
 
 ## When
 
@@ -15,13 +15,13 @@ Welcome to South of the Sump Fest! Details are on the way.
 
 **[PLACEHOLDER: venue, address, parking]**
 
-## Lineup
+## Games and Schedule
 
-| Time | Act |
-|------|-----|
-| [TIME] | [PLACEHOLDER: act 1] |
-| [TIME] | [PLACEHOLDER: act 2] |
-| [TIME] | [PLACEHOLDER: act 3] |
+| Time | Game | Format |
+|------|------|--------|
+| [TIME] | [PLACEHOLDER: game 1] | [PLACEHOLDER: format] |
+| [TIME] | [PLACEHOLDER: game 2] | [PLACEHOLDER: format] |
+| [TIME] | [PLACEHOLDER: game 3] | [PLACEHOLDER: format] |
 
 ## Tickets
 

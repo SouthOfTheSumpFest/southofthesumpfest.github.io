@@ -1,5 +1,29 @@
 title: South of the Sump Fest
 description: "Placeholder tagline: edit this in _config.yml"
-theme: jekyll-theme-cayman
+
+# Look of the site: "clean" (white magazine page) or "xerox" (photocopied zine)
+zine_style: xerox
+
+# Black label strips on the hero art. Keep them short. Two fit best.
+hero_labels:
+  - Atlanta
+  - Wargaming
+
+# Menu under the title. Each "to" is a "## Heading" in index.md,
+# lowercase, with spaces as hyphens and punctuation dropped.
+nav:
+  - label: When
+    to: when
+  - label: Where
+    to: where
+  - label: Schedule
+    to: games-and-schedule
+  - label: Tickets
+    to: tickets
+  - label: FAQ
+    to: faq
+  - label: Contact
+    to: contact
+
 exclude:
   - README.md

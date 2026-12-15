@@ -1,0 +1,97 @@
+// Shared by both styles: fonts, colours, structure, phone layout, print.
+// GitHub Pages uses an old Sass, so clamp()/min() live in custom properties,
+// which Sass passes through untouched.
+
+@font-face {
+  font-family: "Manufacturing Consent";
+  src: url("../fonts/manufacturing-consent.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Special Elite";
+  src: url("../fonts/special-elite.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --red: #f43c3e;
+  --ink: #161616;
+  --text: #363737;
+  --muted: #686868;
+  --rule: #e6e6e6;
+  --paper: #ffffff;
+  --blackletter: "Manufacturing Consent", "Old English Text MT", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --body: var(--sans);
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --mast: clamp(3.6rem, 9.6vw, 7.75rem);
+  --strip: clamp(1.4rem, 3.2vw, 2.4rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--paper);
+  font: 400 1.0625rem/1.6 var(--body);
+  overflow-wrap: break-word;
+}
+
+a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+a:hover { color: var(--ink); background: var(--red); text-decoration: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+.skip { position: absolute; left: -999px; z-index: 10; padding: .6rem 1rem; color: #fff; background: var(--ink); }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.masthead, main, .footer { max-width: 1290px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+.masthead { text-align: center; padding-top: 2rem; }
+.masthead h1 { margin: 0; font: 400 var(--mast)/.95 var(--blackletter); color: var(--ink); text-wrap: balance; }
+.masthead h1 a { text-decoration: none; }
+.masthead h1 a:hover { color: inherit; background: none; }
+.masthead nav ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.masthead nav a { display: block; padding: .7rem 1rem; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; font-size: .8125rem; }
+
+.hero { position: relative; overflow: hidden; background: var(--red); }
+.hero svg { display: block; width: 100%; height: 100%; }
+.strip {
+  position: absolute;
+  padding: .12em .55em .2em;
+  font: 400 var(--strip)/1.1 var(--blackletter);
+  color: #fff;
+  background: var(--ink);
+  clip-path: polygon(1% 6%, 99% 0, 100% 94%, 2% 100%);
+}
+.strip:nth-of-type(1) { left: 4%; top: 12%; transform: rotate(-4deg); }
+.strip:nth-of-type(2) { right: 4%; top: 20%; transform: rotate(3deg); }
+.strip:nth-of-type(n+3) { left: 5%; bottom: 8%; transform: rotate(-2deg); }
+
+.intro > :first-child { margin-top: 0; }
+.block { min-width: 0; }
+.block h2 { scroll-margin-top: 1.5rem; color: var(--ink); }
+.block h3 { margin: 1.5rem 0 .25rem; color: var(--ink); font-size: 1.125rem; line-height: 1.35; }
+.block p { margin: 0 0 1rem; }
+.block img { max-width: 100%; height: auto; filter: grayscale(1) contrast(1.5); }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+th, td { padding: .7rem .75rem .7rem 0; vertical-align: top; }
+
+// Phone first: one column. Wider screens get the magazine grid.
+.cover, .spread { display: grid; gap: 2rem; }
+@media (min-width: 900px) {
+  .cover { grid-template-columns: 1fr 2.2fr 1fr; }
+  .cover .lead { grid-column: 2; grid-row: 1; }
+  .cover .block:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+  .cover .block:nth-of-type(2) { grid-column: 3; grid-row: 1; }
+  .spread { grid-template-columns: 2.2fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

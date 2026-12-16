@@ -16,6 +16,7 @@
 
 :root {
   --red: #f43c3e;
+  --red-text: #d81e20; // a little darker, so small text is easy to read on white
   --ink: #161616;
   --text: #363737;
   --muted: #686868;
@@ -78,11 +79,15 @@ a:hover { color: var(--ink); background: var(--red); text-decoration: none; }
 .intro > :first-child { margin-top: 0; }
 .block { min-width: 0; }
 .block h2 { scroll-margin-top: 1.5rem; color: var(--ink); }
-.block h3 { margin: 1.5rem 0 .25rem; color: var(--ink); font-size: 1.125rem; line-height: 1.35; }
+.block h3 { margin: 1.5rem 0 .25rem; color: var(--red-text); font-size: 1.125rem; line-height: 1.35; }
 .block p { margin: 0 0 1rem; }
+// Flyer turns photos into dots, but only ones that aren't links, so codes still scan
+.block .qr { display: block; width: 220px; max-width: 100%; margin: 0 auto; }
+.block .qr img { display: block; width: 100%; filter: grayscale(1) brightness(.8) contrast(8); } // solid black, whatever colour the file is
+.block iframe { display: block; width: 100%; height: 380px; margin: 0 0 1rem; } // same spacing as a paragraph
 .intro img, .block img { max-width: 100%; height: auto; filter: grayscale(1) contrast(1.5); }
 
-table { width: 100%; border-collapse: collapse; }
+table { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
 th { text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
 th, td { padding: .7rem .5rem .7rem 0; vertical-align: top; overflow-wrap: anywhere; }
 th:first-child, td:first-child { white-space: nowrap; }
@@ -101,12 +106,26 @@ th:first-child, td:first-child { white-space: nowrap; }
 .footer .footer-title { font: 400 3rem/1.1 var(--blackletter); }
 
 // Phones get one column. Wider screens get the picture on its own row,
-// two blocks side by side, then wide and narrow blocks that overlap.
+// the first and third blocks stacked beside the second, the fourth at full
+// width, then a wide block overlapped by two narrow ones.
 @media (min-width: 900px) {
-  .cover { grid-template-columns: 1fr 1fr; align-items: start; }
+  .cover { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; align-items: start; }
   .cover .lead { grid-column: 1 / -1; }
-  .spread { grid-template-columns: 2.2fr 1fr; align-items: start; }
-  .spread .block:nth-of-type(even) { margin: 2.5rem 0 0 -3rem; z-index: 1; }
+  .cover .block:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+  // As tall as the two beside it, with any map growing to fill the space
+  .cover .block:nth-of-type(2) {
+    grid-column: 2; grid-row: 2 / span 2;
+    align-self: stretch;
+    display: flex; flex-direction: column;
+    h2 { align-self: flex-start; }
+    iframe { flex: 1 0 340px; }
+  }
+  .cover .block:nth-of-type(3) { grid-column: 1; grid-row: 3; }
+  .cover .block:nth-of-type(4) { grid-column: 1 / -1; grid-row: 4; }
+  .spread { grid-template-columns: 2.2fr 1fr; grid-template-rows: auto 1fr; align-items: start; }
+  .spread .block:nth-of-type(1) { grid-row: 1 / span 2; }
+  .spread .block:nth-of-type(2) { margin: 2.5rem 0 0 -3rem; z-index: 1; }
+  .spread .block:nth-of-type(3) { grid-column: 2; margin-left: -3rem; z-index: 1; }
 }
 
 // Theme and font pickers: small menus in the top right corner

@@ -1,8 +1,8 @@
 title: South of the Sump Fest
-description: "Placeholder tagline: edit this in _config.yml"
+description: "A grim and gritty gaming event in Atlanta, GA"
 
 # The theme people see first. Use an id from the list below.
-zine_style: xerox
+zine_style: mashup
 
 # Small theme and font menus at the top of the page, for collecting feedback.
 # Set to false to hide them and lock everyone to zine_style and heading_font.
@@ -21,7 +21,7 @@ themes:
 
 # The font for the title and section headings. Use an id from the list below,
 # or "theme" for each theme's own lettering.
-heading_font: theme
+heading_font: blackmoor
 
 # "file" is in assets/fonts/. "size" evens out fonts that run large or small.
 heading_fonts:
@@ -65,10 +65,10 @@ nav:
     to: when
   - label: Where
     to: where
-  - label: Schedule
-    to: games-and-schedule
   - label: Tickets
     to: tickets
+  - label: Schedule
+    to: games-and-schedule
   - label: FAQ
     to: faq
   - label: Contact

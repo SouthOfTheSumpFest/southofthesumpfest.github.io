@@ -8,7 +8,7 @@ Website: https://southofthesumpfest.github.io/
 2. Commit to `main`. You can do this on GitHub with the pencil icon.
 3. Wait a minute or so, then refresh the site.
 
-Each `## Heading` in `index.md` becomes its own block on the page. The text above the first heading goes under the main picture.
+Each `## Heading` in `index.md` becomes its own block on the page. The text above the first heading goes under the main picture. On wide screens the blocks are placed by their order: the third sits under the first, the second goes beside them, the fourth is full width, and the fifth is wide with the sixth and seventh stacked beside it.
 
 ## Settings in `_config.yml`
 
@@ -40,5 +40,6 @@ To add a theme, copy `_sass/_clean.scss` to a new file such as `_sass/_neon.scss
 - `_sass/`: `_base.scss` is the shared layout, `_clean.scss`, `_xerox.scss`, `_flyer.scss` and `_mashup.scss` are the themes (Mashup is built from parts of Xerox and Flyer), `_print.scss` is the printed flyer
 - `_includes/hero-art.svg`: the red textured background of the main picture
 - `assets/images/sots-logo.webp`: the logo on top of it, cropped and shrunk from `SotS_logo_flat.png`
+- `assets/images/qr-code.png`: the QR code in the Discord block. It holds the invite link, so make a new one if the invite changes.
 - `assets/textures/`: the flyer theme's flames, crumpled paper and ink burst
 - `assets/fonts/`: Manufacturing Consent (SIL Open Font License) and Special Elite (Apache License), with their licences

@@ -11,12 +11,12 @@ South of the Sump Fest is a two-day wargaming event at Dice City in Atlanta.
 
 **Saturday and Sunday, February 20–21, 2027**
 
-Doors are open:
+Door hours:
 
 - **Saturday:** 10:00 AM – 12:00 AM (midnight)
 - **Sunday:** 10:00 AM – 10:00 PM
 
-See [Games and Schedule](#games-and-schedule) for the full lineup.
+See [Games and Schedule](#games-and-schedule) for the list of games.
 
 ## Where
 
@@ -42,17 +42,17 @@ See [Games and Schedule](#games-and-schedule) for the full lineup.
 | Sunday   | Necromunda      |
 | Sunday   | 1490 Doom       |
 
-**Demos and pickup games** will be happening throughout the weekend. Check in on [Discord](https://discord.gg/7EjmhqmpjM) to find out what additional games people are hosting.
+**Demos and pickup games** will run throughout the weekend. Check [Discord](https://discord.gg/7EjmhqmpjM) for additional games people are hosting.
 
 ## FAQ
 
 ### Where to park?
 
-East Atlanta Village has plenty of street parking. Grab a spot, grab your minis, and head on in.
+Street parking is available throughout East Atlanta Village.
 
 ### Where to eat?
 
-Dice City sells snacks and drinks to keep you going between turns. When you're ready for a real meal, a coffee, or a post-battle pint, East Atlanta Village has you covered. A few of our favorites:
+Dice City sells snacks and drinks during the event. Restaurants, bars and coffee shops in East Atlanta Village include:
 
 - [The Flatiron](https://www.google.com/maps/search/?api=1&query=Flatiron%2C+520+Flat+Shoals+Ave+SE%2C+Atlanta%2C+GA+30316)
 - [Midway Pub](https://www.google.com/maps/search/?api=1&query=Midway+Pub%2C+552+Flat+Shoals+Ave+SE%2C+Atlanta%2C+GA+30316)
@@ -66,14 +66,14 @@ Dice City sells snacks and drinks to keep you going between turns. When you're r
 
 ### Will there be any other events or offerings at the fest?
 
-Yes! Try your luck in our charity raffle on **[PLACEHOLDER]**, with proceeds benefiting **[PLACEHOLDER]**. We'll also have open tables for player-organized games, so bring your favorite system and find an opponent.
+There will be a charity raffle on **[PLACEHOLDER]**. Proceeds benefit **[PLACEHOLDER]**. Open tables will be available for player-organized games.
 
 ## Contact
 
-Join us on [Discord](https://discord.gg/7EjmhqmpjM) or email the event at [placeholder@email.com](mailto:placeholder@email.com).
+Contact us on [Discord](https://discord.gg/7EjmhqmpjM) or by email at [placeholder@email.com](mailto:placeholder@email.com).
 
 ## Discord
 
-Scan to join the server, or tap the code if you're on your phone.
+Scan or tap the code to join the server.
 
 [![QR code for the South of the Sump Discord server](assets/images/qr-code.png)](https://discord.gg/7EjmhqmpjM){: .qr}

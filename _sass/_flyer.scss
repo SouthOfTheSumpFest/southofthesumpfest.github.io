@@ -19,7 +19,7 @@ $sheet: polygon(0 6px, 9% 0, 17% 5px, 28% 1px, 39% 7px, 52% 2px, 64% 6px, 77% 0,
 // Title lettering breaking up into dots. Also used by "mashup".
 @mixin flyer-title-dots {
   // Black dots over the lower half: lost on the black strip, so they only bite into the letters
-  .masthead h1 span::after { content: ""; position: absolute; left: .15em; right: .15em; top: 52%; bottom: .12em; background: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 6px 6px; }
+  .masthead h1 span::after { content: ""; position: absolute; left: .15em; right: .15em; top: 52%; bottom: .12em; background: radial-gradient(circle, #000 .8px, transparent 1.2px) 0 0 / 6px 6px; }
 }
 
 // The menu under the title. Also used by "mashup".
@@ -101,13 +101,13 @@ $sheet: polygon(0 6px, 9% 0, 17% 5px, 28% 1px, 39% 7px, 52% 2px, 64% 6px, 77% 0,
   .masthead { padding-top: 0; }
   .masthead h1 a { gap: 0 .03em; }
   .masthead h1 a:hover { color: #fff; }
-  .masthead h1 span { @include scrap($rip-a, #000); padding: .04em .24em .14em; color: #fff; }
+  .masthead h1 span { @include scrap($rip-a, #000); padding: .04em .24em .14em; color: #fff; filter: drop-shadow(3px 4px 0 #fff) drop-shadow(-3px -3px 0 #fff) drop-shadow(1px 2px 0 #000) url(#worn-title); }
   @include flyer-title-dots;
   .masthead h1 span:nth-child(5n+1) { transform: rotate(-3deg); }
   .masthead h1 span:nth-child(5n+2) { align-self: center; padding: .2em .4em .1em; font: 400 .5em/1 var(--body); color: #000; transform: rotate(6deg); &::after { display: none; } &::before { background: #fff; clip-path: $rip-b; } }
   .masthead h1 span:nth-child(5n+3) { align-self: center; font-size: .7em; transform: rotate(-4deg); &::before { clip-path: $rip-b; } }
-  .masthead h1 span:nth-child(5n+4) { transform: rotate(2deg) translateY(-.06em); &::after { display: none; } &::before { background: var(--red); } }
-  .masthead h1 span:nth-child(5n+5) { transform: rotate(-2deg); &::before { clip-path: $rip-b; } }
+  .masthead h1 span:nth-child(5n+4) { transform: rotate(2deg) translateY(-.06em); }
+  .masthead h1 span:nth-child(5n+5) { transform: rotate(-2deg); &::after { display: none; } &::before { background: var(--red); clip-path: $rip-b; } }
 
   .tagline { display: inline-block; margin: .9rem 0 1.1rem; padding: .45rem 1rem .3rem; background: #fff; border: 2px solid #000; transform: rotate(1.2deg); }
   @include flyer-menu;

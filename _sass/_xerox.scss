@@ -27,8 +27,8 @@ $torn-b: polygon(1% 2%, 15% 7%, 29% 1%, 44% 6%, 61% 0, 79% 5%, 99% 1%, 100% 52%,
   .masthead h1 span:nth-child(5n+1) { transform: rotate(-2.5deg); }
   .masthead h1 span:nth-child(5n+2) { transform: rotate(3deg) translateY(.12em); clip-path: $torn-b; font-size: .7em; align-self: center; }
   .masthead h1 span:nth-child(5n+3) { transform: rotate(-3deg); clip-path: $torn-b; font-size: .7em; align-self: center; }
-  .masthead h1 span:nth-child(5n+4) { transform: rotate(1.5deg); color: var(--ink); background: var(--red); }
-  .masthead h1 span:nth-child(5n+5) { transform: rotate(-1.5deg) translateY(.05em); clip-path: $torn-b; }
+  .masthead h1 span:nth-child(5n+4) { transform: rotate(1.5deg); }
+  .masthead h1 span:nth-child(5n+5) { transform: rotate(-1.5deg) translateY(.05em); clip-path: $torn-b; color: var(--ink); background: var(--red); }
 
   .tagline { display: inline-block; margin: 1.25rem 0 1rem; padding: .4rem .9rem .25rem; background: #fff; border: 2px solid var(--ink); transform: rotate(-.8deg); }
   .hero { border-bottom: 8px solid var(--ink); }

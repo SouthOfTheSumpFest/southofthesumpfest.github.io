@@ -8,8 +8,8 @@
 
   // Flyer's worn toner on the title, laid over all the words at once
   @include flyer-title-dots;
-  .masthead h1 span:nth-child(5n+4)::after { display: none; } // black letters on red
-  .masthead h1 a { filter: url(#worn); }
+  .masthead h1 span:nth-child(5n+5)::after { display: none; } // black letters on red
+  .masthead h1 a { filter: url(#worn-title); }
 
   .masthead nav { margin-bottom: 1rem; } // gap between the menu and the picture
 

@@ -31,9 +31,9 @@ See [Games and Schedule](#games-and-schedule) for the list of games.
 - **1-day pass:** $25
 - **Weekend pass:** $35
 
-[Buy tickets at tabletop.events](https://tabletop.events)
-
 FREE swag bag featuring a custom miniature with registration
+
+Tickets go on sale on January 20, 2027
 
 ## Games and Schedule
 

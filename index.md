@@ -3,9 +3,11 @@ layout: default
 title: South of the Sump Fest
 ---
 
-South of the Sump Fest is a two-day wargaming event at Dice City in Atlanta.
+Sharpen your blades, reload your bolt thrower, chug some Bloodweiser, and gather your courage!
 
-**[PLACEHOLDER: a sentence or two about the event]**
+A weekend long event of tabletop skirmish gaming awaits!
+
+Presenting the first South of the Sump Fest in Atlanta, Georgia, where the dirty south keeps it grim ‘n’ dark.
 
 ## When
 
@@ -26,10 +28,12 @@ See [Games and Schedule](#games-and-schedule) for the list of games.
 
 ## Tickets
 
-- **1-day pass:** $20
-- **2-day pass:** $30
+- **1-day pass:** $25
+- **Weekend pass:** $35
 
 [Buy tickets at tabletop.events](https://tabletop.events)
+
+FREE swag bag featuring a custom miniature with registration
 
 ## Games and Schedule
 
@@ -42,13 +46,13 @@ See [Games and Schedule](#games-and-schedule) for the list of games.
 | Sunday   | Necromunda      |
 | Sunday   | 1490 Doom       |
 
-**Demos and pickup games** will run throughout the weekend. Check [Discord](https://discord.gg/7EjmhqmpjM) for additional games people are hosting.
+**Open table space** is available all weekend for pickup games. Bring your models and find opponents on [Discord](https://discord.gg/7EjmhqmpjM).
 
 ## FAQ
 
 ### Where to park?
 
-Street parking is available throughout East Atlanta Village.
+Free street parking is available throughout East Atlanta Village on the main streets and residential neighborhood.
 
 ### Where to eat?
 
@@ -66,11 +70,21 @@ Dice City sells snacks and drinks during the event. Restaurants, bars and coffee
 
 ### Will there be any other events or offerings at the fest?
 
-There will be a charity raffle on **[PLACEHOLDER]**. Proceeds benefit **[PLACEHOLDER]**. Open tables will be available for player-organized games.
+Yes, additional offereings include:
+
+1. Open tables will be available for player-organized games.
+2. Many organized events will be handing out player voted awards
+3. Some equipment and scenery may be available for miniature photography
+4. A **canned food drive** with a raffle
+
+- **Every 10 cans** you bring gets you a **reroll ticket**, up to 3 tickets (30 cans) per day.
+- Cash donations will also be accepted with every $2 donation being equivelent to 1 can.
+- In any of the scheduled games, each ticket lets you **reroll one die**. You can't reroll a die that has already been rerolled under the rules of the game you're playing.
+- Hand the ticket in at the front desk when you use it. Each ticket you turn in enters you in the **raffle for prizes**.
 
 ## Contact
 
-Contact us on [Discord](https://discord.gg/7EjmhqmpjM) or by email at [placeholder@email.com](mailto:placeholder@email.com).
+Contact us on [Discord](https://discord.gg/7EjmhqmpjM) or by email at [southofthesump@gmail.com](mailto:southofthesump@gmail.com).
 
 ## Discord
 

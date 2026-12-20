@@ -8,8 +8,7 @@
   <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
   <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f43c3e' d='M16 0l14 8v16l-14 8-14-8V8z'/%3E%3Cpath fill='%23fff' d='M16 7l9 15H7z'/%3E%3C/svg%3E">
-  {%- assign title_font = site.heading_fonts | where: 'id', site.heading_font | first %}
-  <link rel="preload" href="{{ title_font.file | default: 'manufacturing-consent.woff2' | prepend: '/assets/fonts/' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/blackmoor.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 {%- comment -%}
@@ -21,42 +20,8 @@
   Links to other sites open in a new tab.
 {%- endcomment -%}
 {%- assign parts = content | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' | split: '<h2' -%}
-{%- assign heading_font = site.heading_font | default: 'theme' -%}
-<body class="style-{{ site.zine_style | default: 'xerox' }}" data-font="{{ heading_font }}">
-  {%- if site.theme_picker %}
-  <script>
-    // Runs before anything is drawn, so the page never flashes the wrong look.
-    // Order: ?theme= or ?font= in the link, then the visitor's last choice, then the default.
-    var pickers = {
-      theme: {
-        ids: {{ site.themes | map: 'id' | jsonify }},
-        current: {{ site.zine_style | default: 'xerox' | jsonify }},
-        show: function (id) {
-          document.body.classList.remove('style-' + this.current);
-          document.body.classList.add('style-' + id);
-        }
-      },
-      font: {
-        ids: ['theme'].concat({{ site.heading_fonts | map: 'id' | jsonify }}),
-        current: {{ heading_font | jsonify }},
-        show: function (id) { document.body.setAttribute('data-font', id); }
-      }
-    };
-    function pick(name, id) {
-      var picker = pickers[name];
-      if (picker.ids.indexOf(id) < 0) return false;
-      picker.show(id);
-      picker.current = id;
-      return true;
-    }
-    function savePick(name) { try { localStorage.setItem(name, pickers[name].current); } catch (e) {} }
-    Object.keys(pickers).forEach(function (name) {
-      if (pick(name, new URLSearchParams(location.search).get(name))) return savePick(name);
-      try { pick(name, localStorage.getItem(name)); } catch (e) {}
-    });
-  </script>
-  {%- endif %}
-  {%- comment -%} Rough ink edges and missing toner, used by the flyer theme {%- endcomment %}
+<body class="style-mashup">
+  {%- comment -%} Rough ink edges and missing toner {%- endcomment %}
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="worn" x="-5%" y="-10%" width="110%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="4" result="wobble"/>
@@ -75,7 +40,7 @@
       <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="9" result="grain"/>
       <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="31" result="patches"/>
       <feComposite in="grain" in2="patches" operator="arithmetic" k2=".5" k3=".5"/>
-      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 40 -26.5"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 40 -28.5"/>
       <feComposite in2="rough" operator="in" result="flecks"/>
       <feMerge><feMergeNode in="rough"/><feMergeNode in="flecks"/></feMerge>
     </filter>
@@ -86,39 +51,6 @@
   </svg>
 
   <a class="skip" href="#main">Skip to content</a>
-
-  {%- if site.theme_picker %}
-  <div class="theme-picker" hidden>
-    <label for="theme">Theme</label>
-    <select id="theme" autocomplete="off">
-      {%- for theme in site.themes %}
-      <option value="{{ theme.id }}">{{ theme.label | escape }}</option>
-      {%- endfor %}
-    </select>
-    <label for="font">Font</label>
-    <select id="font" autocomplete="off">
-      <option value="theme">Theme default</option>
-      {%- for font in site.heading_fonts %}
-      <option value="{{ font.id }}">{{ font.label | escape }}</option>
-      {%- endfor %}
-    </select>
-  </div>
-  <script>
-    Object.keys(pickers).forEach(function (name) {
-      var select = document.getElementById(name);
-      select.value = pickers[name].current;
-      select.parentNode.hidden = false;
-      select.addEventListener('change', function () {
-        pick(name, select.value);
-        savePick(name);
-        // Keep the choice in the address bar, so copying the link shares it.
-        var url = new URL(location.href);
-        url.searchParams.set(name, select.value);
-        history.replaceState(null, '', url);
-      });
-    });
-  </script>
-  {%- endif %}
 
   <header class="masthead">
     <h1><a href="{{ '/' | relative_url }}">{% assign words = site.title | split: ' ' %}{% for word in words %}<span>{{ word | escape }}</span> {% endfor %}</a></h1>

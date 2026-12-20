@@ -1,10 +1,10 @@
-// Shared by every theme: fonts, default colours and the page layout.
+// Fonts, default colours and the page layout. The look is in _mashup.scss.
 // GitHub Pages uses an old Sass, so clamp()/min() live in custom properties,
 // which Sass passes through untouched.
 
 @font-face {
-  font-family: "Manufacturing Consent";
-  src: url("../fonts/manufacturing-consent.woff2") format("woff2");
+  font-family: "Blackmoor";
+  src: url("../fonts/blackmoor.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -22,9 +22,8 @@
   --muted: #686868;
   --rule: #e6e6e6;
   --paper: #ffffff;
-  --blackletter: "Manufacturing Consent", "Old English Text MT", serif;
+  --blackletter: "Blackmoor", "Old English Text MT", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --heavy: Impact, "HelveticaNeue-CondensedBlack", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --body: var(--sans);
   --gutter: clamp(1rem, 3vw, 2rem);
   --mast: clamp(3.9rem, 13vw, 10rem);
@@ -81,7 +80,7 @@ a:hover { color: var(--ink); background: var(--red); text-decoration: none; }
 .block h2 { scroll-margin-top: 1.5rem; color: var(--ink); }
 .block h3 { margin: 1.5rem 0 .25rem; color: var(--red-text); font-size: 1.125rem; line-height: 1.35; }
 .block p { margin: 0 0 1rem; }
-// Flyer turns photos into dots, but only ones that aren't links, so codes still scan
+// Photos are turned into dots, but only ones that aren't links, so codes still scan
 .block .qr { display: block; width: 220px; max-width: 100%; margin: 0 auto; }
 .block .qr img { display: block; width: 100%; filter: grayscale(1) brightness(.8) contrast(8); } // solid black, whatever colour the file is
 .block iframe { display: block; width: 100%; height: 380px; margin: 0 0 1rem; } // same spacing as a paragraph
@@ -92,7 +91,7 @@ th { text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform:
 th, td { padding: .7rem .5rem .7rem 0; vertical-align: top; overflow-wrap: anywhere; }
 th:first-child, td:first-child { white-space: nowrap; }
 
-// The shared layout. Themes only change how it looks, not where things go.
+// The layout
 .hero { width: 100vw; height: 72vh; min-height: 340px; max-height: 720px; margin-left: calc(50% - 50vw); } // full window width
 .intro { position: relative; max-width: 46rem; margin: -3.5rem auto 0; padding: 1.75rem 1.75rem 1rem; font-size: 1.1875rem; } // overlaps the hero
 .block { position: relative; padding: 0 1.5rem 1rem; }
@@ -127,12 +126,6 @@ th:first-child, td:first-child { white-space: nowrap; }
   .spread .block:nth-of-type(2) { margin: 2.5rem 0 0 -3rem; z-index: 1; }
   .spread .block:nth-of-type(3) { grid-column: 2; margin-left: -3rem; z-index: 1; }
 }
-
-// Theme and font pickers: small menus in the top right corner
-.theme-picker { display: flex; justify-content: flex-end; align-items: center; gap: .4rem; padding: .4rem var(--gutter) 0; font: 400 .75rem/1 var(--sans); }
-.theme-picker[hidden] { display: none; }
-.theme-picker label { padding: .25rem .4rem; color: var(--ink); background: #fff; }
-.theme-picker select { min-height: 1.625rem; padding: 0 .3rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

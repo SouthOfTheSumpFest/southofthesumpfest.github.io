@@ -1,22 +1,5 @@
 ---
 ---
 @import "base";
-@import "clean";
-@import "xerox";
-@import "flyer";
-@import "mashup"; // after xerox and flyer, which it borrows from
+@import "mashup";
 @import "print";
-
-// Heading fonts from _config.yml. These override whatever the theme uses.
-// Browsers only download the one that's picked.
-{% for font in site.heading_fonts %}
-@font-face {
-  font-family: "heading-{{ font.id }}";
-  src: url("../fonts/{{ font.file }}") format("woff2");
-  font-display: swap;
-  size-adjust: {{ font.size | default: "100%" }};
-}
-body[data-font="{{ font.id }}"] {
-  .masthead h1 span:nth-child(n), .block:nth-of-type(n) h2, .strip, .footer .footer-title { font-family: "heading-{{ font.id }}", var(--blackletter); }
-}
-{% endfor %}

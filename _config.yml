@@ -1,58 +1,5 @@
 title: South of the Sump Fest
-description: "A grim and gritty gaming event in Atlanta, GA"
-
-# The theme people see first. Use an id from the list below.
-zine_style: mashup
-
-# Small theme and font menus at the top of the page, for collecting feedback.
-# Set to false to hide them and lock everyone to zine_style and heading_font.
-theme_picker: true
-
-# Each id needs a matching .style-<id> file in _sass/
-themes:
-  - id: xerox
-    label: Xerox
-  - id: clean
-    label: Clean
-  - id: flyer
-    label: Flyer
-  - id: mashup
-    label: Mashup
-
-# The font for the title and section headings. Use an id from the list below,
-# or "theme" for each theme's own lettering.
-heading_font: blackmoor
-
-# "file" is in assets/fonts/. "size" evens out fonts that run large or small.
-heading_fonts:
-  - id: blackmoor
-    label: Blackmoor
-    file: blackmoor.woff2
-    size: 100%
-  - id: mason
-    label: Mason
-    file: mason-bold.woff2
-    size: 80%
-  - id: caslon-antique
-    label: Caslon Antique
-    file: caslon-antique-bold.woff2
-    size: 100%
-  - id: furst
-    label: Furst
-    file: furst-bold.woff2
-    size: 84%
-  - id: satans-minions
-    label: Satan's Minions
-    file: satans-minions.woff2
-    size: 80%
-  - id: western
-    label: Western
-    file: western.woff2
-    size: 100%
-  - id: bank-gothic
-    label: Bank Gothic
-    file: bank-gothic.woff2
-    size: 72%
+description: "Keeping things grim ‘n’ dark in the dirty south"
 
 # Black label strips on the hero art, such as [Atlanta, Wargaming].
 # Keep them short. Two fit best. [] means none.

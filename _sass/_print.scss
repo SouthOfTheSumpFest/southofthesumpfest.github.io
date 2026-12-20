@@ -1,4 +1,4 @@
-// Printed page: a compact black and white flyer, same for every theme.
+// Printed page: a compact black and white flyer.
 
 @media print {
   body[class*="style-"] {
@@ -7,7 +7,7 @@
     color: #000;
     background: #fff;
 
-    &::before, .masthead nav, .skip, .theme-picker, .block iframe, .footer, .block::after, .block::before, .masthead h1 span::before, .masthead h1 span::after, .strip::before, .intro::before { display: none; }
+    &::before, .masthead nav, .skip, .block iframe, .footer, .block::after, .block::before, .masthead h1 span::before, .masthead h1 span::after, .strip::before, .intro::before { display: none; }
 
     .masthead { padding-top: 0; }
     .masthead h1 a { display: inline; }

@@ -75,12 +75,6 @@ Yes, additional offerings include:
 1. Open tables will be available for player-organized games.
 2. Many organized events will be handing out player voted awards
 3. Some equipment and scenery may be available for miniature photography
-4. A **canned food drive** with a raffle
-
-- **Every 10 cans** you bring gets you a **reroll ticket**, up to 3 tickets (30 cans) per day.
-- Cash donations will also be accepted with every $2 donation being equivalent to 1 can.
-- In any of the scheduled games, each ticket lets you **reroll one die**. You can't reroll a die that has already been rerolled under the rules of the game you're playing.
-- Hand the ticket in at the front desk when you use it. Each ticket you turn in enters you in the **raffle for prizes**.
 
 ## Contact
 
